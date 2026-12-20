@@ -510,7 +510,7 @@ html:root:root .section-white,html:root:root .section-grey{background:none!impor
 <div class="pub-year-label">2026</div>
 <div class="pub-topic-item">
             <div class="pub-list-item" style="margin-bottom: 1rem" itemscope itemtype="http://schema.org/CreativeWork">
-  [25]
+  [27]
   <span itemprop="author" class="article-metadata li-cite-author">
     <span itemprop="author name" itemtype="http://schema.org/Person"><a href="https://rustem-islamov.github.io/">Rustem Islamov</a><sup>*</sup></span>, <span itemprop="author name" itemtype="http://schema.org/Person">Ioannis Mavrothalassitis<sup>*</sup></span>, <span itemprop="author name" itemtype="http://schema.org/Person">Valentyn Boreiko<sup>*</sup></span>, <span itemprop="author name" itemtype="http://schema.org/Person">Moritz Haas</span>, <span itemprop="author name" itemtype="http://schema.org/Person"><a href="https://tonysf.github.io/">Tony Silveti-Falls</a></span>, <span itemprop="author name" itemtype="http://schema.org/Person"><a href="https://eduardgorbunov.github.io/index.html">Eduard Gorbunov</a></span>, <span itemprop="author name" itemtype="http://schema.org/Person"><a href="https://www.epfl.ch/labs/lions/people/volkan-cevher/">Volkan Cevher</a></span>
 </span>
@@ -530,11 +530,11 @@ html:root:root .section-white,html:root:root .section-grey{background:none!impor
     ICLR
   </a>
 
-    <a class="btn btn-outline-primary my-1 mr-1 btn-sm" data-toggle="collapse" href="#collapseExample25" role="button" aria-expanded="false" aria-controls="collapseExample">
+    <a class="btn btn-outline-primary my-1 mr-1 btn-sm" data-toggle="collapse" href="#collapseExample27" role="button" aria-expanded="false" aria-controls="collapseExample">
     Abstract
   </a>
 
-<div class="collapse" id="collapseExample25">
+<div class="collapse" id="collapseExample27">
   <div class="abstract-row">
 <div class="card card-body abstract-text" style="flex:1 1 100%">
 <font size="2">Scaling language-model pre-training to larger token budgets and model sizes requires retuning optimizer hyperparameters, yet existing transfer rules are predominantly empirical and offer limited theoretical guidance. We study this problem through the convergence behavior of SGD with momentum (SGDM) and AdamW under smoothness, bounded stochastic-gradient variance, and the $\mu$-Kurdyka-Lojasiewicz condition. For both algorithms, we establish convergence guarantees and derive their optimization error under a fixed token budget $T$. In the long-horizon regime, our analysis yields token-budget-aware BST scaling rules: the batch size should grow as $B\propto T^{2/3}$, while the learning rate and momentum parameters remain approximately constant. We further prove a matching lower bound for zero-respecting stochastic first-order algorithms, showing that the deterministic and stochastic terms in our upper bounds are unimprovable, demonstrating the tightness of our approach. Experiments on FineWeb with Transformer language models ranging up to 1.8B parameters support these predictions. In particular, after scaling the batch size according to the BST rule, the optimal learning rate transfers across token budgets within each model scale. Together, our results provide a theoretically grounded prescription for transferring hyperparameters to longer pre-training runs without requiring expensive empirical fits.</font>
@@ -543,6 +543,49 @@ html:root:root .section-white,html:root:root .section-grey{background:none!impor
 </div>
 
 
+</p>
+
+</div>
+        </div>
+<div class="pub-topic-item">
+            <div class="pub-list-item" style="margin-bottom: 1rem" itemscope itemtype="http://schema.org/CreativeWork">
+  [26]
+  <span itemprop="author" class="article-metadata li-cite-author">
+    <span itemprop="author name" itemtype="http://schema.org/Person">Arman Bolatov<sup>*</sup></span>, <span itemprop="author name" itemtype="http://schema.org/Person"><a href="https://rustem-islamov.github.io/">Rustem Islamov</a><sup>*</sup></span>, <span itemprop="author name" itemtype="http://schema.org/Person"><a href="http://orvi.altervista.org/">Antonio Orvieto</a></span>, <span itemprop="author name" itemtype="http://schema.org/Person"><a href="https://sstich.ch/">Sebastian Stich</a></span>, <span itemprop="author name" itemtype="http://schema.org/Person">Martin Takáč</span>, <span itemprop="author name" itemtype="http://schema.org/Person"><a href="https://eduardgorbunov.github.io/index.html">Eduard Gorbunov</a></span>
+</span>
+    </span>
+  <a class="specialeffects" href="/publication/26_ngn_scion/" itemprop="name">NGN-Scion: Making Norm-Constrained LMO Optimizers Robust to the Learning Rate</a>.
+  <p>
+    NeurIPS 2026 Workshop on Optimization for Machine Learning (OPT)<br>
+
+
+<button type="button" class="btn btn-outline-primary my-1 mr-1 btn-sm js-cite-modal"
+        data-filename="/publication/26_ngn_scion/cite.bib">
+  Cite
+</button>
+
+  <a class="btn btn-outline-primary my-1 mr-1" href="https://openreview.net/forum?id=41ZYXnIYLW" target="_blank" rel="noopener">
+
+    NeurIPS
+  </a>
+
+  <a class="btn btn-outline-primary my-1 mr-1 btn-sm" href="https://github.com/armanbolatov/plainLM" target="_blank" rel="noopener">
+    Code
+  </a>
+
+    <a class="btn btn-outline-primary my-1 mr-1 btn-sm" data-toggle="collapse" href="#collapseExample26" role="button" aria-expanded="false" aria-controls="collapseExample">
+    Abstract
+  </a>
+  
+<div class="collapse" id="collapseExample26">
+  <div class="abstract-row">
+<div class="card card-body abstract-text" style="flex:1 1 100%">
+<font size="2">The best learning rate changes with model size, batch size and task, and a poor choice can waste a whole run. Step sizes built from the loss and the gradient norm reduce this sensitivity, but mostly for SGD and Adam and not for geometry-aware optimizers such as Muon and Scion. We adapt the NGN step size of Orvieto and Xiao (2024) to the norm-constrained LMO update of Scion (Pethick et al., 2025) and call the result NGN-Scion. Its step combines the learning rate with a Polyak-type bound computed from the loss and the gradient. A learning rate well below the bound gives the Scion step. A learning rate well above it gives a step close to the bound, so a large learning rate no longer means a large step. A stability analysis on a test problem shows that this robustness comes from replacing the linear model of the loss by the NGN model, while changing the norm alone does not help. In Chinchilla-optimal pretraining from 70M to 410M parameters and in full fine-tuning of Qwen2.5 from 0.5B to 3B, NGN-Scion matches the best-tuned baseline at every scale and is much less sensitive to the learning rate than AdamW and Scion. In LoRA fine-tuning of Llama-3.1-8B on four tasks it keeps 96 to 98% of the best score from $\eta=10^{-4}$ to $\eta=1$, a range over which AdamW and Scion lose most of their score. With ResNet-18 on CIFAR-100 it matches tuned Scion, but staying stable at large rates there needs a smaller $\alpha$ that costs accuracy. On GLUE, large rates make every method collapse to a constant predictor, and NGN-Scion collapses least often. Code is available at <a href="https://github.com/armanbolatov/plainLM" target="_blank" rel="noopener">https://github.com/armanbolatov/plainLM</a>.</font>
+</div>
+</div>
+</div>
+
+   
 </p>
 
 </div>
