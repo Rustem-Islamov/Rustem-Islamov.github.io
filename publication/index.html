@@ -815,12 +815,13 @@ html:root:root .pub-toolbar input[type=search]::-webkit-search-cancel-button{-we
     <div id="pub-summary" class="pub-summary">
       <div class="ps-total"><b>26</b><span>papers</span></div>
       <div class="ps-pills" role="group" aria-label="Sort papers by venue">
-        <button type="button" class="vtag vpill v-neurips" data-venue="NeurIPS">NeurIPS <b>5</b></button>
+        <button type="button" class="vtag vpill v-neurips" data-venue="NeurIPS">NeurIPS <b>4</b></button>
         <button type="button" class="vtag vpill v-icml" data-venue="ICML">ICML <b>7</b></button>
         <button type="button" class="vtag vpill v-iclr" data-venue="ICLR">ICLR <b>5</b></button>
         <button type="button" class="vtag vpill v-aistats" data-venue="AISTATS">AISTATS <b>3</b></button>
         <button type="button" class="vtag vpill v-uai" data-venue="UAI">UAI <b>1</b></button>
         <button type="button" class="vtag vpill v-tmlr" data-venue="TMLR">TMLR <b>3</b></button>
+        <button type="button" class="vtag vpill workshop" data-venue="Workshops">Workshops <b>1</b></button>
         <button type="button" class="vtag vpill preprint" data-venue="Preprints">Preprint <b>2</b></button>
       </div>
     </div>
@@ -4331,7 +4332,7 @@ document.addEventListener('DOMContentLoaded', function () {
     ['Loss Landscape of Neural Networks', ['24_alphabeta','25_l0l1sde','25_warmup','26_eos']],
     ['Federated Learning', ['21_bl','21_fednl','21_mn','22_3pc','22_ada3pc','23_AsyncSGD','23_clip21','23_econtrol','23_partial','24_motef','24_signsgd','25_clip21m','25_safe_ef','26_byz_dp','26_dpsde','26_local_sgd']]
   ];
-  var VENUES = ['NeurIPS','ICML','ICLR','AISTATS','UAI','TMLR','COLT','AAAI'];   /* also the display order */
+  var VENUES = ['NeurIPS','ICML','ICLR','AISTATS','UAI','TMLR','COLT','AAAI','Workshops'];   /* also the display order */
   function venuePos(v){ var i = VENUES.indexOf(v); return i < 0 ? 99 : i; }
   items.forEach(function(it, i){
     var n = it.querySelector('.pub-num'); it._num = n ? parseInt(n.textContent.replace(/\D/g,''),10) || 0 : 0;
@@ -4341,6 +4342,7 @@ document.addEventListener('DOMContentLoaded', function () {
     if (vp) Array.prototype.forEach.call(vp.childNodes, function(n){ if (n.nodeType===3 || (n.nodeType===1 && n.tagName==='SPAN')) venue += n.textContent; });
     it._venue = 'Preprints';
     for (var k=0;k<VENUES.length;k++){ if (venue.indexOf(VENUES[k])>-1){ it._venue = VENUES[k]; break; } }
+    if (/Workshop/.test(venue)) it._venue = 'Workshops';          /* workshop papers get their own group, not the main conference's */
     var a = it.querySelector('a.specialeffects'); var m = a && a.getAttribute('href').match(/publication\/([^\/"]+)/);
     var slug = m ? m[1] : '';
     it._topic = 'Other';

@@ -39,6 +39,8 @@ a.vtag:hover{background:var(--vfg);color:#fff!important}
 .v-aistats{--vbg:rgba(146,92,52,.14);--vfg:#7c4a21}
 .v-uai{--vbg:rgba(219,39,119,.11);--vfg:#be185d}
 .v-tmlr{--vbg:rgba(109,40,217,.1);--vfg:#6d28d9}
+.vtag.workshop,.vpill.workshop{--vbg:rgba(234,88,12,.11);--vfg:#c2410c}
+.vtag.optml{--vbg:rgba(2,132,199,.11);--vfg:#0369a1}
 html[data-theme="dark"] .vtag.oral{--vbg:rgba(240,138,138,.15);--vfg:#f08a8a}
 html[data-theme="dark"] .v-neurips{--vbg:rgba(250,204,21,.15);--vfg:#fde047}
 html[data-theme="dark"] .v-icml{--vbg:rgba(96,165,250,.15);--vfg:#93c5fd}
@@ -46,6 +48,8 @@ html[data-theme="dark"] .v-iclr{--vbg:rgba(45,212,191,.14);--vfg:#5eead4}
 html[data-theme="dark"] .v-aistats{--vbg:rgba(205,150,100,.17);--vfg:#e0b48a}
 html[data-theme="dark"] .v-uai{--vbg:rgba(244,114,182,.15);--vfg:#f9a8d4}
 html[data-theme="dark"] .v-tmlr{--vbg:rgba(167,139,250,.16);--vfg:#c4b5fd}
+html[data-theme="dark"] .vtag.workshop,html[data-theme="dark"] .vpill.workshop{--vbg:rgba(251,146,60,.16);--vfg:#fdba74}
+html[data-theme="dark"] .vtag.optml{--vbg:rgba(56,189,248,.15);--vfg:#7dd3fc}
 html[data-theme="dark"] a.vtag:hover{color:#15131b!important}
 /* the venue tag replaces the full conference name: keep the text in the DOM (the sort script reads it) but do not show it */
 .pub-list-item>p:not(:has(.btn)){display:none!important}

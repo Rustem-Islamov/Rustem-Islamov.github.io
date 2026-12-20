@@ -9,7 +9,7 @@
   if(!h1||!slug) return;
   var meta=document.querySelector('.article-metadata');
   var spans=meta?meta.querySelectorAll(':scope > span'):[]; var vline=null;
-  spans.forEach(function(s){ if(!vline && /Conference|Journal|Transactions|Symposium/i.test(s.textContent)) vline=s; });
+  spans.forEach(function(s){ if(!vline && /Conference|Journal|Transactions|Symposium|Workshop/i.test(s.textContent)) vline=s; });
   var vtxt=vline?vline.textContent:'';
   var btn=null;
   document.querySelectorAll('.btn-links .btn').forEach(function(b){var t=b.textContent.trim(); if(V[t]&&!btn) btn=b; if(t==='Abstract') b.style.display='none';});
@@ -18,6 +18,8 @@
   if(NUM[slug]){var n=document.createElement('span');n.className='vnum';n.textContent='#'+NUM[slug];row.appendChild(n);}
   if(btn){var name=btn.textContent.trim();var a=document.createElement('a');a.className='vtag v-'+name.toLowerCase();a.href=btn.href;a.target='_blank';a.rel='noopener';a.title='Open on the venue page';a.textContent=name+(year?' '+year:'');row.appendChild(a);btn.style.display='none';}
   else{var p=document.createElement('span');p.className='vtag preprint';p.textContent='Preprint';row.appendChild(p);}
+  if(/Workshop/.test(vtxt)){var w=document.createElement('span');w.className='vtag workshop';w.textContent='Workshop';row.appendChild(w);}
+  if(/Optimization for Machine Learning/.test(vtxt)){var ml=document.createElement('span');ml.className='vtag optml';ml.textContent='OptML';row.appendChild(ml);}
   if(/Oral/.test(vtxt)){var o=document.createElement('span');o.className='vtag oral';o.textContent='Oral';row.appendChild(o);}
   if(AREA[slug]){var r=document.createElement('a');r.className='vtag pp-area';r.href=AREA[slug][1];r.textContent=AREA[slug][0];r.title='Research area';row.appendChild(r);}
   h1.parentNode.insertBefore(row,h1.nextSibling);
