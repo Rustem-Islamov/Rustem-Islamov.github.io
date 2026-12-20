@@ -586,8 +586,11 @@ html:root:root .section-white,html:root:root .section-grey{background:none!impor
   
 <div class="collapse" id="collapseExample25">
   <div class="abstract-row">
-<div class="card card-body abstract-text" style="flex:1 1 100%">
+<div class="card card-body abstract-text">
 <font size="2">The best learning rate changes with model size, batch size and task, and a poor choice can waste a whole run. Step sizes built from the loss and the gradient norm reduce this sensitivity, but mostly for SGD and Adam and not for geometry-aware optimizers such as Muon and Scion. We adapt the NGN step size of Orvieto and Xiao (2024) to the norm-constrained LMO update of Scion (Pethick et al., 2025) and call the result NGN-Scion. Its step combines the learning rate with a Polyak-type bound computed from the loss and the gradient. A learning rate well below the bound gives the Scion step. A learning rate well above it gives a step close to the bound, so a large learning rate no longer means a large step. A stability analysis on a test problem shows that this robustness comes from replacing the linear model of the loss by the NGN model, while changing the norm alone does not help. In Chinchilla-optimal pretraining from 70M to 410M parameters and in full fine-tuning of Qwen2.5 from 0.5B to 3B, NGN-Scion matches the best-tuned baseline at every scale and is much less sensitive to the learning rate than AdamW and Scion. In LoRA fine-tuning of Llama-3.1-8B on four tasks it keeps 96 to 98% of the best score from $\eta=10^{-4}$ to $\eta=1$, a range over which AdamW and Scion lose most of their score. With ResNet-18 on CIFAR-100 it matches tuned Scion, but staying stable at large rates there needs a smaller $\alpha$ that costs accuracy. On GLUE, large rates make every method collapse to a constant predictor, and NGN-Scion collapses least often. Code is available at <a href="https://github.com/armanbolatov/plainLM" target="_blank" rel="noopener">https://github.com/armanbolatov/plainLM</a>.</font>
+</div>
+<div class="abstract-figure">
+<img src="/files/publications/NGN_Scion/ngn_scion_diagram.png" alt="Validation loss versus learning rate for a 410M-parameter model: NGN-Scion stays close to the best loss over a wide range of learning rates, while AdamW, Scion and the other baselines degrade" />
 </div>
 </div>
 </div>
