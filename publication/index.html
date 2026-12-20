@@ -813,11 +813,11 @@ html:root:root .pub-toolbar input[type=search]::-webkit-search-cancel-button{-we
   <div class="pub-head-left">
     <h1 class="pub-page-title">Publications</h1>
     <div id="pub-summary" class="pub-summary">
-      <div class="ps-total"><b>24</b><span>papers</span></div>
+      <div class="ps-total"><b>25</b><span>papers</span></div>
       <div class="ps-pills" role="group" aria-label="Sort papers by venue">
         <button type="button" class="vtag vpill v-neurips" data-venue="NeurIPS">NeurIPS <b>4</b></button>
         <button type="button" class="vtag vpill v-icml" data-venue="ICML">ICML <b>7</b></button>
-        <button type="button" class="vtag vpill v-iclr" data-venue="ICLR">ICLR <b>4</b></button>
+        <button type="button" class="vtag vpill v-iclr" data-venue="ICLR">ICLR <b>5</b></button>
         <button type="button" class="vtag vpill v-aistats" data-venue="AISTATS">AISTATS <b>3</b></button>
         <button type="button" class="vtag vpill v-uai" data-venue="UAI">UAI <b>1</b></button>
         <button type="button" class="vtag vpill v-tmlr" data-venue="TMLR">TMLR <b>3</b></button>
@@ -855,6 +855,32 @@ html:root:root .pub-toolbar input[type=search]::-webkit-search-cancel-button{-we
 
 
 
+
+<div class="grid-sizer col-lg-12 isotope-item pubtype-0 year-2026">
+  <div class="pub-list-item" style="margin-bottom: 1rem" itemscope itemtype="http://schema.org/CreativeWork">
+    <b class="pub-num">[25]</b>
+    <span itemprop="author" class="article-metadata li-cite-author">
+      <span itemprop="author name" itemtype="http://schema.org/Person"><a href="https://rustem-islamov.github.io/">Rustem Islamov${}^*$</a></span>, <span itemprop="author name" itemtype="http://schema.org/Person">Ioannis Mavrothalassitis${}^*$</span>, <span itemprop="author name" itemtype="http://schema.org/Person">Valentyn Boreiko${}^*$</span>, <span itemprop="author name" itemtype="http://schema.org/Person">Moritz Haas</span>, <span itemprop="author name" itemtype="http://schema.org/Person"><a href="https://tonysf.github.io/">Tony Silveti-Falls</a></span>, <span itemprop="author name" itemtype="http://schema.org/Person"><a href="https://eduardgorbunov.github.io/index.html">Eduard Gorbunov</a></span>, <span itemprop="author name" itemtype="http://schema.org/Person"><a href="https://www.epfl.ch/labs/lions/people/volkan-cevher/">Volkan Cevher</a></span>
+    </span>
+    <a class="specialeffects" href="/publication/27_adamw_scaling/" itemprop="name">AdamW Scaling Laws from First Principles</a>.
+    <p>
+      15th International Conference on Learning Representations (ICLR 2027)<br>
+    </p>
+    <p>
+      <button type="button" class="btn btn-outline-primary my-1 mr-1 btn-sm js-cite-modal" data-filename="/publication/27_adamw_scaling/cite.bib">Cite</button>
+      <a class="btn btn-outline-primary my-1 mr-1" href="https://openreview.net/forum?id=9O4Y8F7mp7" target="_blank" rel="noopener">ICLR</a>
+      <a class="btn btn-outline-primary my-1 mr-1 btn-sm" data-toggle="collapse" href="#collapseExample25" role="button" aria-expanded="false" aria-controls="collapseExample25">Abstract</a>
+    </p>
+
+    <div class="collapse" id="collapseExample25">
+      <div class="abstract-row">
+        <div class="card card-body abstract-text" style="flex:1 1 100%">
+          <font size="2">Scaling language-model pre-training to larger token budgets and model sizes requires retuning optimizer hyperparameters, yet existing transfer rules are predominantly empirical and offer limited theoretical guidance. We study this problem through the convergence behavior of SGD with momentum (SGDM) and AdamW under smoothness, bounded stochastic-gradient variance, and the $\mu$-Kurdyka-Lojasiewicz condition. For both algorithms, we establish convergence guarantees and derive their optimization error under a fixed token budget $T$. In the long-horizon regime, our analysis yields token-budget-aware BST scaling rules: the batch size should grow as $B\propto T^{2/3}$, while the learning rate and momentum parameters remain approximately constant. We further prove a matching lower bound for zero-respecting stochastic first-order algorithms, showing that the deterministic and stochastic terms in our upper bounds are unimprovable, demonstrating the tightness of our approach. Experiments on FineWeb with Transformer language models ranging up to 1.8B parameters support these predictions. In particular, after scaling the batch size according to the BST rule, the optimal learning rate transfers across token budgets within each model scale. Together, our results provide a theoretically grounded prescription for transferring hyperparameters to longer pre-training runs without requiring expensive empirical fits.</font>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
 
 <div class="grid-sizer col-lg-12 isotope-item pubtype-0 year-2026">
   <div class="pub-list-item" style="margin-bottom: 1rem" itemscope itemtype="http://schema.org/CreativeWork">
@@ -4273,7 +4299,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
   /* extra data per paper: number, venue and research topic */
   var TOPICS = [
-    ['Large-Scale Optimization', ['24_sde_adam','25_ngnm','26_adam_sgd','26_bst']],
+    ['Large-Scale Optimization', ['27_adamw_scaling','24_sde_adam','25_ngnm','26_adam_sgd','26_bst']],
     ['Loss Landscape of Neural Networks', ['24_alphabeta','25_l0l1sde','25_warmup','26_eos']],
     ['Federated Learning', ['21_bl','21_fednl','21_mn','22_3pc','22_ada3pc','23_AsyncSGD','23_clip21','23_econtrol','23_partial','24_motef','24_signsgd','25_clip21m','25_safe_ef','26_byz_dp','26_dpsde','26_local_sgd']]
   ];
