@@ -16,9 +16,11 @@
   var ym=vtxt.match(/(20\d\d)/g), year=ym?ym[ym.length-1]:'';
   var row=document.createElement('div'); row.className='pp-tags vrow';
   if(NUM[slug]){var n=document.createElement('span');n.className='vnum';n.textContent='#'+NUM[slug];row.appendChild(n);}
-  if(btn){var name=btn.textContent.trim();var a=document.createElement('a');a.className='vtag v-'+name.toLowerCase();a.href=btn.href;a.target='_blank';a.rel='noopener';a.title='Open on the venue page';a.textContent=name+(year?' '+year:'');row.appendChild(a);btn.style.display='none';}
-  else{var p=document.createElement('span');p.className='vtag preprint';p.textContent='Preprint';row.appendChild(p);}
-  if(/Workshop/.test(vtxt)){var w=document.createElement('span');w.className='vtag workshop';w.textContent='Workshop';row.appendChild(w);}
+  var isWs=/Workshop/.test(vtxt);
+  if(btn&&isWs){btn.style.display='none';}
+  else if(btn){var name=btn.textContent.trim();var a=document.createElement('a');a.className='vtag v-'+name.toLowerCase();a.href=btn.href;a.target='_blank';a.rel='noopener';a.title='Open on the venue page';a.textContent=name+(year?' '+year:'');row.appendChild(a);btn.style.display='none';}
+  else if(!isWs){var p=document.createElement('span');p.className='vtag preprint';p.textContent='Preprint';row.appendChild(p);}
+  if(isWs){var w=document.createElement(btn?'a':'span');if(btn){w.href=btn.href;w.target='_blank';w.rel='noopener';w.title='Open on the venue page';}w.className='vtag workshop';w.textContent='Workshop';row.appendChild(w);}
   if(/Optimization for Machine Learning/.test(vtxt)){var ml=document.createElement('span');ml.className='vtag optml';ml.textContent='OptML';row.appendChild(ml);}
   if(/Oral/.test(vtxt)){var o=document.createElement('span');o.className='vtag oral';o.textContent='Oral';row.appendChild(o);}
   if(AREA[slug]){var r=document.createElement('a');r.className='vtag pp-area';r.href=AREA[slug][1];r.textContent=AREA[slug][0];r.title='Research area';row.appendChild(r);}
